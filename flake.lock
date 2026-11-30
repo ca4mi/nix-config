@@ -64,11 +64,11 @@
     "nix-office": {
       "flake": false,
       "locked": {
-        "lastModified": 1795751700,
-        "narHash": "sha256-Ogs/tzpZvUScQVtR79GH/nMCZrPqv1h55ZwIhzx5Pwo=",
+        "lastModified": 1796009902,
+        "narHash": "sha256-be3jm5vXWPAm7AVRH0DmbrBjELaiXSXwSHw7lV+dcdc=",
         "ref": "refs/heads/main",
-        "rev": "fa6b99ee3d81b6f00a1ba007db3e7904f1408d30",
-        "revCount": 31,
+        "rev": "ed2550fde9a4e68429053cced9289a187c87b2af",
+        "revCount": 32,
         "type": "git",
         "url": "ssh://git@github.com/ca4mi/nix-office.git"
       },
