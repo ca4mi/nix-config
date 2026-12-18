@@ -72,6 +72,7 @@
           inputs.agenix.homeManagerModules.default
           ./users/ca4mi/home.nix
           "${inputs.nix-office}/home.nix"
+          "${inputs.nix-office}/claude-me.nix"
         ];
       };
     };
