@@ -135,14 +135,21 @@ in
 
   systemd.services.tailscale-serve-dashboards = {
     description = "Tailscale serve: dashboards";
-    after = [ "tailscaled.service" ];
+    after = [ "tailscaled.service" "network-online.target" ];
+    wants = [ "network-online.target" ];
     requires = [ "tailscaled.service" ];
     wantedBy = [ "multi-user.target" ];
     path = [ pkgs.tailscale ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
+      # The network can take ~2 min after boot; serve fails until tailscale is Running.
+      TimeoutStartSec = "5min";
       ExecStart = "${pkgs.writeShellScript "tailscale-serve" ''
+        until ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null \
+            | ${pkgs.jq}/bin/jq -e '.BackendState == "Running"' >/dev/null; do
+          sleep 2
+        done
         ${pkgs.tailscale}/bin/tailscale serve reset || true
         sleep 1
         ${pkgs.tailscale}/bin/tailscale serve --bg 8700
@@ -150,6 +157,9 @@ in
       ExecStop = "${pkgs.tailscale}/bin/tailscale serve reset";
     };
   };
+
+  # Default 90s start timeout is shorter than the slow network bring-up after boot.
+  systemd.services.tailscaled-autoconnect.serviceConfig.TimeoutStartSec = "5min";
 
   hardware.uinput.enable = true;
   services.sunshine = {
