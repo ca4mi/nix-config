@@ -3,11 +3,6 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -74,32 +69,6 @@
           "${inputs.nix-office}/home.nix"
           "${inputs.nix-office}/claude-me.nix"
         ];
-      };
-    };
-
-    # home-manager switch --flake "git+file:.#ca4mi@nagato"
-    homeConfigurations = {
-      "ca4mi@nagato" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        extraSpecialArgs = {inherit inputs outputs;};
-        modules = [
-          inputs.agenix.homeManagerModules.default 
-          ./users/ca4mi/home.nix 
-        ];
-      };
-    };
-
-    # nixos-install --root "/mnt" --no-root-passwd --flake "git+file:///mnt/etc/nixos#nagato"
-    nixosConfigurations = {
-      nagato = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs outputs;};
-        modules = [
-          ./nixos/nagato
-          ./nixos/_common
-          inputs.disko.nixosModules.disko
-          inputs.agenix.nixosModules.default
-          ./modules/odoo
-        ];  
       };
     };
   };
