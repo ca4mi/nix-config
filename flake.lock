@@ -102,11 +102,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795873573,
-        "narHash": "sha256-+TXs334fWaBEMJGD+l28vS3iSd07pXJZgTzhZL3Ug1w=",
+        "lastModified": 1797998890,
+        "narHash": "sha256-qfanrdr2SsdX7CwQVNWjs+umUiG9wkPomkrIOgqQdr8=",
         "ref": "refs/heads/main",
-        "rev": "fdaba6e794eb7365a8b99ce8a63886cf3c9cc1ca",
-        "revCount": 56,
+        "rev": "085f627802f80b9d23cdd62f3043d69bffe23df5",
+        "revCount": 57,
         "type": "git",
         "url": "ssh://git@github.com/ca4mi/secrets.git"
       },
