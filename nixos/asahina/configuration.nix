@@ -75,6 +75,7 @@ in
     enable32Bit = true;
     extraPackages = with pkgs; [
       # rocmPackages.clr
+      intel-media-driver
     ];
   };
 
@@ -182,8 +183,8 @@ in
       ExecStart = "${pkgs.writeShellScript "sunshine-configure" ''
         ADDR=$(cat ${config.age.secrets.sunshineBindAddress.path})
         CONF="/home/ca4mi/.config/sunshine/sunshine.conf"
-        echo "bind_address = $ADDR" > "$CONF"
-        echo "origin_web_ui_allowed = pc" >> "$CONF"
+        echo "adapter_name = /dev/dri/renderD128" > "$CONF"
+        echo "origin_web_ui_allowed = lan" >> "$CONF"
         echo "csrf_allowed_origins = https://$ADDR:47990, https://asahina:47990, https://localhost:47990" >> "$CONF"
       ''}";
     };
@@ -255,6 +256,10 @@ in
 
   networking.firewall.allowedTCPPorts = lib.mkForce [];
   networking.firewall.allowPing = false;
+  networking.firewall.interfaces.wlp0s20f3 = {
+    allowedTCPPorts = [ 47984 47989 48010 ];
+    allowedUDPPorts = [ 47998 47999 48000 ];
+  };
 
   
 
