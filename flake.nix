@@ -56,6 +56,13 @@
           }
         ];
       };
+
+      # Android Terminal VM on the Pixel 7a (aarch64), builds on the phone itself:
+      # nixos-rebuild switch --flake "git+file:.#taniguchi" --target-host droid@taniguchi --build-host droid@taniguchi --sudo
+      taniguchi = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs outputs;};
+        modules = [ ./nixos/taniguchi/configuration.nix ];
+      };
     };
 
     # home-manager switch --flake "git+file:.#ca4mi@asahina"

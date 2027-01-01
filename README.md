@@ -1,6 +1,7 @@
 # nix-config
 
-NixOS + Home Manager config for `asahina`.
+NixOS + Home Manager config for `asahina`, plus NixOS for `taniguchi` (Miniflux on
+a Pixel 7a).
 
 ## TL;DR (fresh install)
 
@@ -30,6 +31,7 @@ nix run home-manager/release-26.05 -- switch --flake "git+file:.#ca4mi@asahina"
 | --- | --- |
 | `flake.nix` | Inputs, the `asahina` system and the `ca4mi@asahina` home |
 | `nixos/asahina/` | Host config: desktop, GPU, services, apps, disks |
+| `nixos/taniguchi/` | Android Terminal VM on the Pixel 7a: Miniflux, its backup, no secrets |
 | `nixos/_common/` | Shared base: users, SSH, Nix settings, CLI tools |
 | `nixos/_common/secrets/` | agenix secret declarations |
 | `nixos/_common/tailscale/` | Tailscale and its firewall rules |
@@ -67,6 +69,18 @@ sudo nixos-rebuild switch --rollback
 
 New files must be `git add`ed before a build, or the flake won't see them.
 Old generations are deleted automatically after 7 days.
+
+### taniguchi
+
+Runs inside the Android 17 Linux Terminal app, on Android's own kernel. It builds
+on the phone, because asahina can't build aarch64:
+
+```sh
+nixos-rebuild switch --flake "git+file:.#taniguchi" \
+  --target-host droid@taniguchi --build-host droid@taniguchi --sudo
+```
+
+After a phone restart, unlock it and open Terminal once.
 
 ### Secrets
 
