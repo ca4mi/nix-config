@@ -97,11 +97,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798858971,
-        "narHash": "sha256-mJpOSQloyv7JVrqVQfqREvKxYI9QYj60BHYxIeY5woM=",
+        "lastModified": 1798860749,
+        "narHash": "sha256-7B1T5ClBiO8o3wX2hRj+CHezC7qW1rFTG0GGEXYtChY=",
         "ref": "rust",
-        "rev": "646fd4be7c0008341f4b56a7b3bda9fa0bc8f96c",
-        "revCount": 3,
+        "rev": "4b32e98f70fb72ad4b0d846903008a6b0470dde7",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@github.com/ca4mi/ps2-sync.git"
       },
