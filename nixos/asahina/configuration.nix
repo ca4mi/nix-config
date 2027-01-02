@@ -17,6 +17,7 @@ in
     [
       ./hardware.nix
       ./jellyfin.nix
+      ./ps2-sync.nix
     ];
 
   # Bootloader.

@@ -57,7 +57,7 @@ in
   };
 
   systemd.services.tailscale-serve-miniflux = {
-    description = "Tailscale serve: Miniflux and its backup";
+    description = "Tailscale serve: Miniflux, its backup and PS2 saves";
     after = [ "tailscaled.service" ];
     requires = [ "tailscaled.service" ];
     wantedBy = [ "multi-user.target" ];
@@ -73,6 +73,7 @@ in
       ${tailscale} serve reset
       ${tailscale} serve --bg http://127.0.0.1:8080
       ${tailscale} serve --bg --set-path /backup/ ${backupDir}
+      ${tailscale} serve --bg --set-path /ps2/ http://127.0.0.1:8090
     '';
   };
 

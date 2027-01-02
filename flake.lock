@@ -89,6 +89,28 @@
         "type": "github"
       }
     },
+    "ps2-sync": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1798858971,
+        "narHash": "sha256-mJpOSQloyv7JVrqVQfqREvKxYI9QYj60BHYxIeY5woM=",
+        "ref": "rust",
+        "rev": "646fd4be7c0008341f4b56a7b3bda9fa0bc8f96c",
+        "revCount": 3,
+        "type": "git",
+        "url": "ssh://git@github.com/ca4mi/ps2-sync.git"
+      },
+      "original": {
+        "ref": "rust",
+        "type": "git",
+        "url": "ssh://git@github.com/ca4mi/ps2-sync.git"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -96,7 +118,29 @@
         "nix-office": "nix-office",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "ps2-sync": "ps2-sync",
         "secrets": "secrets"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "ps2-sync",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798795950,
+        "narHash": "sha256-OpOk2dqaEnvuQvfkliyimpQR9G92/fgjDtetSJdUW6M=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "102d365c8b4fbe728b5d5342f0bcc4921334281e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "secrets": {

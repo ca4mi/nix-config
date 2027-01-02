@@ -23,6 +23,10 @@
       flake = false;
     };
 
+    ps2-sync = {
+      url = "git+ssh://git@github.com/ca4mi/ps2-sync.git?ref=rust";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {

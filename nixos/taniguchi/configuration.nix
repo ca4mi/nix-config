@@ -6,6 +6,7 @@
   imports = [
     ./android-vm.nix
     ./miniflux.nix
+    ./ps2-sync.nix
   ];
 
   networking.hostName = "taniguchi";

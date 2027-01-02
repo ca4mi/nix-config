@@ -56,6 +56,9 @@
     memoryPercent = 25;
   };
 
+  systemd.slices.system.sliceConfig.MemoryHigh = "700M";
+  systemd.slices.user.sliceConfig.MemoryHigh = "250M";
+
   # The Android kernel lacks nft reject/log/inet-fib, which the NixOS nftables
   # firewall needs.
   networking.nftables.enable = false;
